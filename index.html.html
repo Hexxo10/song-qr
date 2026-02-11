@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Someone Special 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #FFF8F0;
+      --blush: #FFE5E5;
+      --sunset-1: #FFF0E5;
+      --sunset-2: #FFE5D9;
+      --sunset-3: #FFDAC1;
+      --rose: #FFB6C1;
+      --rose-gold: #E8B4B8;
+      --deep-rose: #FF69B4;
+      --warm-brown: #8B6F47;
+      --warm-text: #8B6F5C;
+      --soft-shadow: rgba(255, 182, 193, 0.3);
+      --glow: rgba(255, 105, 180, 0.2);
+    }
+
+    body {
+      font-family: 'Crimson Text', serif;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 50%, #FFD4D4 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating hearts animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+        transform: translateY(90vh) rotate(45deg) scale(1);
+      }
+      90% {
+        opacity: 0.7;
+        transform: translateY(10vh) rotate(315deg) scale(1);
+      }
+      100% {
+        transform: translateY(0) rotate(360deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 15s infinite;
+      pointer-events: none;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatHeart 12s infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px var(--glow));
+    }
+
+    .heart:nth-child(1), .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2), .floating-heart:nth-child(2) { left: 30%; animation-delay: 3s; font-size: 15px; animation-duration: 16s; }
+    .heart:nth-child(3), .floating-heart:nth-child(3) { left: 50%; animation-delay: 6s; font-size: 25px; animation-duration: 13s; }
+    .heart:nth-child(4), .floating-heart:nth-child(4) { left: 70%; animation-delay: 9s; font-size: 18px; animation-duration: 15s; }
+    .heart:nth-child(5), .floating-heart:nth-child(5) { left: 85%; animation-delay: 12s; font-size: 22px; animation-duration: 17s; }
+
+    .container {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 50px 40px;
+      box-shadow: 0 20px 60px var(--soft-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: fadeIn 1s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3em;
+      font-weight: 300;
+      color: var(--warm-brown);
+      text-align: center;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--deep-rose);
+      font-size: 1.1em;
+      margin-bottom: 40px;
+      font-style: italic;
+      opacity: 0.8;
+    }
+
+    /* Upload View */
+    #uploadView {
+      display: block;
+    }
+
+    #uploadView.hidden {
+      display: none;
+    }
+
+    .form-group {
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      color: var(--warm-brown);
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .file-upload-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 25px;
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      font-size: 1.1em;
+    }
+
+    .file-upload-label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--soft-shadow);
+      border-color: white;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .file-name {
+      margin-top: 10px;
+      color: var(--deep-rose);
+      font-style: italic;
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 20px;
+      border: 2px solid var(--rose);
+      border-radius: 15px;
+      font-family: 'Crimson Text', serif;
+      font-size: 1em;
+      resize: vertical;
+      min-height: 120px;
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--warm-brown);
+      transition: all 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--deep-rose);
+      box-shadow: 0 5px 20px var(--glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--deep-rose), #FF1493);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.3em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display: none;
+      margin-top: 40px;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 230, 240, 0.9));
+      border-radius: 20px;
+      border: 2px solid var(--rose);
+    }
+
+    .result.active {
+      display: block;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .qr-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    #qrcode {
+      display: inline-block;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px var(--soft-shadow);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 15px 25px;
+      background: white;
+      color: var(--deep-rose);
+      border: 2px solid var(--deep-rose);
+      border-radius: 15px;
+      font-family: 'Crimson Text', serif;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--deep-rose);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Message View */
+    #messageView {
+      display: none;
+    }
+
+    #messageView.active {
+      display: block;
+    }
+
+    .message-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, 
+        var(--sunset-1) 0%, 
+        var(--sunset-2) 25%,
+        var(--sunset-3) 50%,
+        #FFD4BA 75%,
+        #FFCBB3 100%
+      );
+      z-index: 0;
+    }
+
+    .message-background::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .message-container {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(25px);
+      border-radius: 40px;
+      padding: 60px 50px;
+      box-shadow: 
+        0 25px 80px rgba(232, 180, 184, 0.4),
+        inset 0 0 60px rgba(255, 255, 255, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+    }
+
+    .corner-decoration {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      opacity: 0.15;
+      font-size: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .corner-decoration.top-left { top: 20px; left: 20px; }
+    .corner-decoration.top-right { top: 20px; right: 20px; }
+    .corner-decoration.bottom-left { bottom: 20px; left: 20px; }
+    .corner-decoration.bottom-right { bottom: 20px; right: 20px; }
+
+    .message-content {
+      text-align: center;
+      animation: slideUp 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart-icon {
+      font-size: 4em;
+      margin-bottom: 25px;
+      animation: heartbeat 2s ease-in-out infinite;
+      display: inline-block;
+      filter: drop-shadow(0 5px 15px var(--glow));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      10% { transform: scale(1.1); }
+      20% { transform: scale(1); }
+      30% { transform: scale(1.15); }
+      40% { transform: scale(1); }
+    }
+
+    #messageView h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8em;
+      font-weight: 300;
+      color: var(--warm-text);
+      margin-bottom: 35px;
+      letter-spacing: 3px;
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    .play-prompt {
+      display: none;
+      background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+      color: white;
+      border: none;
+      padding: 22px 45px;
+      font-size: 1.3em;
+      font-family: 'Playfair Display', serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 15px 40px rgba(232, 180, 184, 0.4);
+      letter-spacing: 1px;
+      font-weight: 600;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 15px 40px rgba(232, 180, 184, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 50px rgba(232, 180, 184, 0.6); }
+    }
+
+    .play-prompt:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(232, 180, 184, 0.6);
+    }
+
+    .play-prompt.active {
+      display: inline-block;
+      animation: fadeIn 0.8s ease-out 1s both;
+    }
+
+    .audio-controls {
+      display: none;
+      margin-top: 40px;
+      animation: fadeIn 0.8s ease-out both;
+    }
+
+    .audio-controls.active {
+      display: block;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      border-radius: 50px;
+      filter: drop-shadow(0 10px 30px var(--glow));
+    }
+
+    audio::-webkit-media-controls-panel {
+      background: linear-gradient(to right, var(--sunset-2), var(--rose-gold));
+    }
+
+    .playing-indicator {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: var(--deep-rose);
+      font-style: italic;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .playing-indicator.active {
+      display: block;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 15px 35px;
+      background: white;
+      color: var(--deep-rose);
+      border: 2px solid var(--deep-rose);
+      border-radius: 15px;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--deep-rose);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      animation: sparkle 1s ease-out forwards;
+    }
+
+    @keyframes sparkle {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1) rotate(180deg); opacity: 0; }
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(180deg) scale(1);
+      }
+      100% {
+        transform: translateY(-200px) rotate(360deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container, .message-container {
+        padding: 35px 25px;
+        border-radius: 30px;
+      }
+
+      h1 {
+        font-size: 2.2em;
+      }
+
+      #messageView h1 {
+        font-size: 2em;
+        letter-spacing: 1px;
+      }
+
+      .heart-icon {
+        font-size: 3em;
+      }
+
+      .play-prompt {
+        padding: 18px 35px;
+        font-size: 1.1em;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+
+      .corner-decoration {
+        width: 50px;
+        height: 50px;
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8em;
+      }
+
+      #messageView h1 {
+        font-size: 1.6em;
+      }
+
+      .floating-heart, .heart {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts (will be used in both views) -->
+  <div class="heart">💗</div>
+  <div class="heart">💕</div>
+  <div class="heart">💖</div>
+  <div class="heart">💝</div>
+  <div class="heart">💞</div>
+
+  <!-- Upload View -->
+  <div class="container" id="uploadView">
+    <h1>For Someone Special</h1>
+    <p class="subtitle">Create a heartfelt audio message</p>
+
+    <form id="uploadForm">
+      <div class="form-group">
+        <label>Upload Your Audio Message</label>
+        <div class="file-upload-wrapper">
+          <label for="audioFile" class="file-upload-label">
+            <span>🎵</span>
+            <span>Choose Audio File</span>
+          </label>
+          <input type="file" id="audioFile" accept="audio/*" required>
+        </div>
+        <div class="file-name" id="fileName"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Your Message (Optional)</label>
+        <textarea id="customMessage" placeholder="I didn't plan on liking you this much… but here you are—quietly becoming my favorite thought."></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        Generate QR Code 💕
+      </button>
+    </form>
+
+    <div class="result" id="result">
+      <h2 style="text-align: center; color: var(--warm-brown); font-family: 'Cormorant Garamond', serif; margin-bottom: 20px;">Your Message is Ready! 🌹</h2>
+      
+      <div class="qr-container">
+        <div id="qrcode"></div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="action-btn" onclick="downloadQR()">Download QR 📥</button>
+        <button class="action-btn" onclick="copyLink()">Copy Link 🔗</button>
+        <button class="action-btn" onclick="previewMessage()">Preview 👀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message View -->
+  <div id="messageView">
+    <div class="message-background"></div>
+    
+    <!-- Floating hearts for message view -->
+    <div class="floating-heart">💗</div>
+    <div class="floating-heart">💕</div>
+    <div class="floating-heart">💖</div>
+    <div class="floating-heart">💝</div>
+    <div class="floating-heart">💞</div>
+
+    <div class="message-container">
+      <div class="corner-decoration top-left">🌹</div>
+      <div class="corner-decoration top-right">🌹</div>
+      <div class="corner-decoration bottom-left">✨</div>
+      <div class="corner-decoration bottom-right">✨</div>
+
+      <div class="message-content">
+        <div class="heart-icon">💗</div>
+        <h1 id="displayMessage"></h1>
+        
+        <button class="play-prompt" id="playPrompt">
+          Tap to hear something special 💗
+        </button>
+
+        <div class="audio-controls" id="audioControls">
+          <audio id="audioPlayer" controls>
+            <source id="audioSource" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <div class="playing-indicator" id="playingIndicator">
+            Now playing... 🎵
+          </div>
+        </div>
+
+        <button class="back-btn" onclick="backToUpload()">← Create Another Message</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <script>
+    let currentAudioData = null;
+    let currentMessage = '';
+    let messageUrl = '';
+
+    // File selection
+    document.getElementById('audioFile').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        document.getElementById('fileName').textContent = `Selected: ${file.name}`;
+        createSparkle(e.target);
+      }
+    });
+
+    // Form submission
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const fileInput = document.getElementById('audioFile');
+      const customMessage = document.getElementById('customMessage').value || 
+        "I didn't plan on liking you this much… but here you are—quietly becoming my favorite thought.";
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert('Please select an audio file! 💕');
+        return;
+      }
+
+      // Read audio file as base64
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentAudioData = e.target.result;
+        currentMessage = customMessage;
+        
+        // Generate unique ID and create shareable URL
+        const messageId = generateId();
+        const messageData = {
+          audio: currentAudioData,
+          message: currentMessage,
+          timestamp: new Date().toISOString()
+        };
+        
+        // Store in localStorage
+        localStorage.setItem(`message_${messageId}`, JSON.stringify(messageData));
+        
+        // Create URL
+        messageUrl = `${window.location.origin}${window.location.pathname}?msg=${messageId}`;
+        
+        // Generate QR code
+        generateQRCode(messageUrl);
+        
+        // Show result
+        document.getElementById('result').classList.add('active');
+        createMultipleSparkles();
+      };
+      
+      reader.readAsDataURL(file);
+    });
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    function generateQRCode(url) {
+      const qrcodeContainer = document.getElementById('qrcode');
+      qrcodeContainer.innerHTML = '';
+      
+      new QRCode(qrcodeContainer, {
+        text: url,
+        width: 200,
+        height: 200,
+        colorDark: "#FF1493",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function downloadQR() {
+      const canvas = document.querySelector('#qrcode canvas');
+      if (canvas) {
+        const link = document.createElement('a');
+        link.download = 'romantic-message-qr.png';
+        link.href = canvas.toDataURL();
+        link.click();
+        createSparkle(event.target);
+      }
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(messageUrl).then(() => {
+        const btn = event.target;
+        const originalText = btn.textContent;
+        btn.textContent = 'Copied! ✨';
+        setTimeout(() => btn.textContent = originalText, 2000);
+        createSparkle(btn);
+      });
+    }
+
+    function previewMessage() {
+      showMessage(currentMessage, currentAudioData);
+    }
+
+    function showMessage(message, audioData) {
+      // Hide upload view
+      document.getElementById('uploadView').classList.add('hidden');
+      
+      // Show message view
+      const messageView = document.getElementById('messageView');
+      messageView.classList.add('active');
+      
+      // Set message and audio
+      document.getElementById('displayMessage').textContent = message;
+      document.getElementById('audioSource').src = audioData;
+      document.getElementById('audioPlayer').load();
+      
+      // Try autoplay
+      tryAutoplay();
+    }
+
+    function backToUpload() {
+      document.getElementById('messageView').classList.remove('active');
+      document.getElementById('uploadView').classList.remove('hidden');
+      
+      // Stop audio
+      const audioPlayer = document.getElementById('audioPlayer');
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      
+      // Reset controls
+      document.getElementById('audioControls').classList.remove('active');
+      document.getElementById('playPrompt').classList.remove('active');
+      document.getElementById('playingIndicator').classList.remove('active');
+    }
+
+    async function tryAutoplay() {
+      const audioPlayer = document.getElementById('audioPlayer');
+      const playPrompt = document.getElementById('playPrompt');
+      
+      try {
+        await audioPlayer.play();
+        showAudioControls();
+        createSparkles();
+      } catch (error) {
+        // Autoplay blocked, show play button
+        playPrompt.classList.add('active');
+      }
+    }
+
+    document.getElementById('playPrompt').addEventListener('click', function() {
+      const audioPlayer = document.getElementById('audioPlayer');
+      audioPlayer.play();
+      showAudioControls();
+      this.style.display = 'none';
+      createSparkles();
+    });
+
+    function showAudioControls() {
+      document.getElementById('audioControls').classList.add('active');
+    }
+
+    // Audio event listeners
+    document.getElementById('audioPlayer').addEventListener('play', function() {
+      document.getElementById('playingIndicator').classList.add('active');
+      createContinuousSparkles();
+    });
+
+    document.getElementById('audioPlayer').addEventListener('pause', function() {
+      document.getElementById('playingIndicator').classList.remove('active');
+    });
+
+    document.getElementById('audioPlayer').addEventListener('ended', function() {
+      document.getElementById('playingIndicator').classList.remove('active');
+    });
+
+    function createSparkle(element) {
+      const rect = element.getBoundingClientRect();
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.textContent = '✨';
+      sparkle.style.left = rect.left + rect.width / 2 + 'px';
+      sparkle.style.top = rect.top + rect.height / 2 + 'px';
+      sparkle.style.fontSize = '30px';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    function createMultipleSparkles() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = '✨';
+          sparkle.style.left = Math.random() * window.innerWidth + 'px';
+          sparkle.style.top = Math.random() * window.innerHeight + 'px';
+          sparkle.style.fontSize = (20 + Math.random() * 20) + 'px';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 1000);
+        }, i * 200);
+      }
+    }
+
+    function createSparkles() {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = ['✨', '💫', '⭐', '🌟'][Math.floor(Math.random() * 4)];
+          sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+          sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+          sparkle.style.animation = 'sparkleFloat 2s ease-out forwards';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        }, i * 150);
+      }
+    }
+
+    let sparkleInterval;
+    function createContinuousSparkles() {
+      clearInterval(sparkleInterval);
+      sparkleInterval = setInterval(() => {
+        const audioPlayer = document.getElementById('audioPlayer');
+        if (!audioPlayer.paused) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = '✨';
+          sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+          sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+          sparkle.style.fontSize = (15 + Math.random() * 15) + 'px';
+          sparkle.style.animation = 'sparkleFloat 2s ease-out forwards';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        } else {
+          clearInterval(sparkleInterval);
+        }
+      }, 800);
+    }
+
+    // Check URL for message parameter on page load
+    window.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const messageId = urlParams.get('msg');
+      
+      if (messageId) {
+        // Load message from localStorage
+        const messageData = localStorage.getItem(`message_${messageId}`);
+        
+        if (messageData) {
+          const data = JSON.parse(messageData);
+          showMessage(data.message, data.audio);
+        } else {
+          alert('Message not found or expired 💔');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
